@@ -12,7 +12,7 @@ for(let s of students) {
 
 // let numberOfDays = ("2026-10-05" - "2026-10-05") / (1000 * 60 * 60 * 24);
 
-const list = [];
+const studentsReportList = [];
 
 const generateReport = (students, today = new Date("2026-12-18"), passMark = 40) => {
   for (let s of students) {
@@ -53,12 +53,12 @@ const generateReport = (students, today = new Date("2026-12-18"), passMark = 40)
         days: `Joined ${numberOfDays} days ago`
     };
 
-    list.push(studentObj);
+    studentsReportList.push(studentObj);
   }
 };
 
 generateReport(students);
-console.log(list);
+console.log(studentsReportList);
 
 
 
