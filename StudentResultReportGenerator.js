@@ -65,5 +65,15 @@ const sortedReport = () => {
 sortedReport()
 console.log(studentsReportList);
 
+console.log(`Tooper: ${studentsReportList[0].name}`);
 
+let passCount, failCount;
+for(let s in studentsReportList) {
+  if(s.result.toLowerCase() === "pass")
+    passCount++;
+  else
+    failCount++;
+}
+
+console.log(`Passed: ${passCount}, Failed: ${failCount}`);
 
