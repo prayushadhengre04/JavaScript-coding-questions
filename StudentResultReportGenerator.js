@@ -38,7 +38,7 @@ const generateReport = (students, today = new Date("2026-12-18"), passMark = 40)
     // pass or fail
     let result = "Pass";
     // console.log(Math.min(...(Object.values(s.marks))))
-    if(Math.min(...(Object.values(s.marks))) < 40)
+    if(Math.min(...(Object.values(s.marks))) < passMark)
       result = "Fail";
 
     let numberOfDays = (today - new Date(s.joined)) / (1000 * 60 * 60 * 24);
@@ -57,7 +57,12 @@ const generateReport = (students, today = new Date("2026-12-18"), passMark = 40)
   }
 };
 
-generateReport(students);
+const sortedReport = () => {
+  generateReport(students);
+  studentsReportList.sort((a, b) => b.total - a.total);
+}
+
+sortedReport()
 console.log(studentsReportList);
 
 
